@@ -34,6 +34,7 @@ const whatsappUrl = `https://wa.me/526462239495?text=${encodeURIComponent(conten
       <a href="mailto:hello@solwave.dev" data-footer-link="email">hello@solwave.dev</a>
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-footer-link="whatsapp">WhatsApp</a>
       <a href="https://www.linkedin.com/in/jose-luis-castro-132626123" target="_blank" rel="noopener noreferrer" data-footer-link="linkedin">LinkedIn</a>
+      <a href="https://www.instagram.com/solwaveco/" target="_blank" rel="noopener noreferrer" data-footer-link="instagram">@solwaveco</a>
     </div>
     <div>
       <h2>{content.footer.languageHeading}</h2>
@@ -60,6 +61,8 @@ const whatsappUrl = `https://wa.me/526462239495?text=${encodeURIComponent(conten
         window.posthog?.capture('footer_whatsapp_clicked');
       } else if (type === 'linkedin') {
         window.posthog?.capture('footer_linkedin_clicked');
+      } else if (type === 'instagram') {
+        window.posthog?.capture('footer_instagram_clicked');
       } else if (type === 'language') {
         window.posthog?.capture('language_switched', {
           target_locale: link.dataset.targetLocale || 'unknown',
