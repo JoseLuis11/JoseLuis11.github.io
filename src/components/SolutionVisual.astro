@@ -10,75 +10,121 @@ const { variant } = Astro.props;
 
 {
   variant === 'blue' && (
-    <svg class="solution-card__visual" viewBox="0 0 900 300" focusable="false">
-      <circle cx="770" cy="64" r="130" class="solution-card__glow solution-card__glow--cyan" />
-      <circle cx="100" cy="265" r="160" class="solution-card__glow solution-card__glow--violet" />
-      <rect x="52" y="42" width="520" height="216" rx="18" class="solution-card__screen solution-card__screen--dark" />
-      <rect x="78" y="70" width="182" height="70" rx="12" class="solution-card__tile solution-card__tile--light" />
-      <rect x="286" y="70" width="118" height="70" rx="12" class="solution-card__tile solution-card__tile--blue" />
-      <rect x="422" y="70" width="118" height="70" rx="12" class="solution-card__tile solution-card__tile--blue" />
-      <rect x="78" y="164" width="462" height="64" rx="12" class="solution-card__tile solution-card__tile--navy" />
-      <path d="M99 202h70l27-23 44 29 50-41 76 45 60-28 82 18" class="solution-card__chart" />
-      <rect x="100" y="92" width="100" height="10" rx="5" class="solution-card__line solution-card__line--strong" />
-      <rect x="100" y="112" width="132" height="10" rx="5" class="solution-card__line solution-card__line--soft" />
-      <rect x="308" y="94" width="58" height="11" rx="6" class="solution-card__accent solution-card__accent--cyan" />
-      <rect x="444" y="94" width="58" height="11" rx="6" class="solution-card__accent solution-card__accent--orange" />
-      <rect x="614" y="54" width="226" height="194" rx="20" class="solution-card__screen solution-card__screen--light" />
-      <rect x="638" y="82" width="74" height="74" rx="14" class="solution-card__tile solution-card__tile--pale" />
-      <rect x="730" y="86" width="80" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
-      <rect x="730" y="108" width="62" height="10" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="638" y="178" width="172" height="12" rx="6" class="solution-card__line solution-card__line--pale" />
-      <rect x="638" y="204" width="134" height="12" rx="6" class="solution-card__line solution-card__line--pale" />
+    <svg class="solution-card__visual" viewBox="0 0 900 320" focusable="false">
+      <circle cx="790" cy="35" r="150" class="solution-card__glow solution-card__glow--cyan" />
+      <circle cx="80" cy="300" r="175" class="solution-card__glow solution-card__glow--violet" />
+      <rect x="44" y="34" width="594" height="252" rx="22" class="solution-card__screen solution-card__screen--dark" />
+      <path d="M44 56a22 22 0 0 1 22-22h550a22 22 0 0 1 22 22v24H44Z" class="solution-card__browser-bar" />
+      <circle cx="72" cy="57" r="5" class="solution-card__accent solution-card__accent--orange" />
+      <circle cx="91" cy="57" r="5" class="solution-card__accent solution-card__accent--yellow" />
+      <circle cx="110" cy="57" r="5" class="solution-card__accent solution-card__accent--green" />
+      <rect x="62" y="96" width="92" height="172" rx="14" class="solution-card__tile solution-card__tile--navy" />
+      <circle cx="88" cy="120" r="9" class="solution-card__accent solution-card__accent--cyan" />
+      <rect x="106" y="115" width="30" height="10" rx="5" class="solution-card__line solution-card__line--bright" />
+      <rect x="76" y="150" width="64" height="9" rx="4.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="76" y="177" width="48" height="9" rx="4.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="76" y="204" width="58" height="9" rx="4.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="76" y="235" width="64" height="18" rx="9" class="solution-card__pill" />
+      <rect x="176" y="96" width="130" height="58" rx="13" class="solution-card__tile solution-card__tile--light" />
+      <rect x="194" y="112" width="48" height="8" rx="4" class="solution-card__line solution-card__line--soft" />
+      <rect x="194" y="130" width="76" height="12" rx="6" class="solution-card__line solution-card__line--strong" />
+      <rect x="320" y="96" width="130" height="58" rx="13" class="solution-card__tile solution-card__tile--blue" />
+      <rect x="338" y="112" width="48" height="8" rx="4" class="solution-card__line solution-card__line--slate" />
+      <rect x="338" y="130" width="60" height="12" rx="6" class="solution-card__accent solution-card__accent--cyan" />
+      <rect x="464" y="96" width="150" height="58" rx="13" class="solution-card__tile solution-card__tile--blue" />
+      <rect x="482" y="112" width="52" height="8" rx="4" class="solution-card__line solution-card__line--slate" />
+      <rect x="482" y="130" width="84" height="12" rx="6" class="solution-card__accent solution-card__accent--orange" />
+      <rect x="176" y="170" width="274" height="98" rx="14" class="solution-card__tile solution-card__tile--navy" />
+      <path d="M196 246h234M196 221h234M196 196h234" class="solution-card__grid-lines" />
+      <path d="M198 241l40-32 43 12 48-40 48 19 51-34 42 12" class="solution-card__chart" />
+      <circle cx="329" cy="181" r="6" class="solution-card__accent solution-card__accent--cyan" />
+      <rect x="464" y="170" width="150" height="98" rx="14" class="solution-card__tile solution-card__tile--navy" />
+      <rect x="482" y="190" width="64" height="8" rx="4" class="solution-card__line solution-card__line--bright" />
+      <rect x="482" y="214" width="110" height="8" rx="4" class="solution-card__line solution-card__line--slate" />
+      <rect x="482" y="235" width="82" height="8" rx="4" class="solution-card__line solution-card__line--slate" />
+      <circle cx="586" cy="239" r="6" class="solution-card__accent solution-card__accent--green" />
+      <rect x="658" y="62" width="196" height="210" rx="22" class="solution-card__screen solution-card__screen--light" />
+      <rect x="682" y="87" width="80" height="9" rx="4.5" class="solution-card__line solution-card__line--ink" />
+      <rect x="682" y="107" width="116" height="8" rx="4" class="solution-card__line solution-card__line--muted" />
+      <circle cx="756" cy="164" r="35" class="solution-card__ring" />
+      <path d="M756 129a35 35 0 0 1 31 51" class="solution-card__ring-progress" />
+      <rect x="682" y="218" width="70" height="9" rx="4.5" class="solution-card__line solution-card__line--ink" />
+      <rect x="682" y="240" width="130" height="8" rx="4" class="solution-card__line solution-card__line--pale" />
+      <circle cx="813" cy="222" r="7" class="solution-card__accent solution-card__accent--green" />
     </svg>
   )
 }
 
 {
   variant === 'light' && (
-    <svg class="solution-card__visual" viewBox="0 0 900 300" focusable="false">
-      <path d="M79 72h188M79 102h132M79 132h232M608 228h180M638 198h128" class="solution-card__ghost-lines" />
-      <rect x="70" y="58" width="190" height="72" rx="16" class="solution-card__node" />
-      <rect x="96" y="82" width="90" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
-      <rect x="96" y="104" width="128" height="9" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="336" y="58" width="190" height="72" rx="16" class="solution-card__node" />
-      <rect x="362" y="82" width="110" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
-      <rect x="362" y="104" width="132" height="9" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="602" y="58" width="190" height="72" rx="16" class="solution-card__node" />
-      <rect x="628" y="82" width="82" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
-      <rect x="628" y="104" width="130" height="9" rx="5" class="solution-card__line solution-card__line--muted" />
-      <path d="M260 94h76M526 94h76" class="solution-card__connector" />
-      <path d="M323 78l15 16-15 16M589 78l15 16-15 16" class="solution-card__connector-arrow" />
-      <rect x="178" y="178" width="544" height="74" rx="18" class="solution-card__screen solution-card__screen--charcoal" />
-      <circle cx="222" cy="215" r="16" class="solution-card__accent solution-card__accent--cyan" />
-      <rect x="258" y="198" width="170" height="10" rx="5" class="solution-card__line solution-card__line--bright" />
-      <rect x="258" y="222" width="254" height="10" rx="5" class="solution-card__line solution-card__line--slate" />
-      <rect x="586" y="198" width="86" height="34" rx="17" class="solution-card__pill" />
-      <circle cx="655" cy="215" r="10" class="solution-card__accent solution-card__accent--green" />
+    <svg class="solution-card__visual" viewBox="0 0 900 320" focusable="false">
+      <path d="M85 68h730M85 252h730" class="solution-card__ghost-lines" />
+      <rect x="54" y="78" width="210" height="106" rx="20" class="solution-card__node" />
+      <circle cx="90" cy="116" r="18" class="solution-card__automation-icon" />
+      <path d="M81 111h18M81 121h12" class="solution-card__automation-glyph" />
+      <rect x="122" y="101" width="90" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
+      <rect x="122" y="124" width="116" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="80" y="151" width="88" height="14" rx="7" class="solution-card__automation-label" />
+      <path d="M264 131h58" class="solution-card__connector" />
+      <path d="M307 115l17 16-17 16" class="solution-card__connector-arrow" />
+      <rect x="322" y="58" width="256" height="146" rx="22" class="solution-card__node solution-card__node--active" />
+      <circle cx="376" cy="111" r="25" class="solution-card__logic-icon" />
+      <circle cx="376" cy="111" r="8" class="solution-card__logic-icon-core" />
+      <path d="M376 78v11M376 133v11M343 111h11M398 111h11M353 88l8 8M391 126l8 8M353 134l8-8M391 96l8-8" class="solution-card__logic-glyph" />
+      <rect x="420" y="88" width="106" height="11" rx="5.5" class="solution-card__line solution-card__line--ink" />
+      <rect x="420" y="114" width="128" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="420" y="137" width="96" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="352" y="169" width="94" height="15" rx="7.5" class="solution-card__automation-label solution-card__automation-label--active" />
+      <path d="M578 131h58" class="solution-card__connector" />
+      <path d="M621 115l17 16-17 16" class="solution-card__connector-arrow" />
+      <rect x="636" y="78" width="210" height="106" rx="20" class="solution-card__node" />
+      <circle cx="681" cy="116" r="18" class="solution-card__success-icon" />
+      <path d="M672 116l7 7 13-15" class="solution-card__success-glyph" />
+      <rect x="714" y="101" width="76" height="10" rx="5" class="solution-card__line solution-card__line--ink" />
+      <rect x="714" y="124" width="104" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="662" y="151" width="90" height="14" rx="7" class="solution-card__automation-label" />
+      <rect x="166" y="226" width="568" height="62" rx="18" class="solution-card__screen solution-card__screen--charcoal" />
+      <circle cx="203" cy="257" r="10" class="solution-card__accent solution-card__accent--green" />
+      <rect x="228" y="244" width="134" height="8" rx="4" class="solution-card__line solution-card__line--bright" />
+      <rect x="228" y="263" width="210" height="7" rx="3.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="611" y="243" width="88" height="28" rx="14" class="solution-card__pill solution-card__pill--success" />
+      <circle cx="677" cy="257" r="7" class="solution-card__accent solution-card__accent--green" />
     </svg>
   )
 }
 
 {
   variant === 'warm' && (
-    <svg class="solution-card__visual" viewBox="0 0 900 300" focusable="false">
-      <path d="M0 245c142-48 270-48 384 0s244 48 386-2c48-17 91-22 130-17v74H0z" class="solution-card__warm-wave" />
-      <rect x="86" y="48" width="498" height="220" rx="18" class="solution-card__browser" />
-      <path d="M86 66a18 18 0 0 1 18-18h462a18 18 0 0 1 18 18v16H86Z" class="solution-card__browser-bar" />
-      <circle cx="113" cy="65" r="5" class="solution-card__accent solution-card__accent--orange" />
-      <circle cx="132" cy="65" r="5" class="solution-card__accent solution-card__accent--yellow" />
-      <circle cx="151" cy="65" r="5" class="solution-card__accent solution-card__accent--green" />
-      <rect x="116" y="112" width="194" height="16" rx="8" class="solution-card__line solution-card__line--heading" />
-      <rect x="116" y="142" width="240" height="10" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="116" y="164" width="178" height="10" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="116" y="202" width="92" height="30" rx="15" class="solution-card__button-shape" />
-      <rect x="344" y="108" width="190" height="126" rx="16" class="solution-card__tile solution-card__tile--pale" />
-      <rect x="366" y="130" width="74" height="74" rx="14" class="solution-card__accent solution-card__accent--orange" />
-      <rect x="456" y="132" width="50" height="9" rx="5" class="solution-card__line solution-card__line--ink" />
-      <rect x="456" y="154" width="58" height="9" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="456" y="176" width="42" height="9" rx="5" class="solution-card__line solution-card__line--muted" />
-      <rect x="618" y="88" width="170" height="156" rx="22" class="solution-card__phone" />
-      <rect x="642" y="118" width="122" height="72" rx="14" class="solution-card__phone-screen" />
-      <rect x="642" y="208" width="78" height="10" rx="5" class="solution-card__line solution-card__line--bright" />
+    <svg class="solution-card__visual" viewBox="0 0 900 320" focusable="false">
+      <path d="M0 246c140-48 278-39 408 6 143 49 309 44 492-20v88H0Z" class="solution-card__warm-wave" />
+      <rect x="56" y="38" width="620" height="250" rx="22" class="solution-card__browser" />
+      <path d="M56 60a22 22 0 0 1 22-22h576a22 22 0 0 1 22 22v24H56Z" class="solution-card__browser-bar" />
+      <circle cx="84" cy="61" r="5" class="solution-card__accent solution-card__accent--orange" />
+      <circle cx="103" cy="61" r="5" class="solution-card__accent solution-card__accent--yellow" />
+      <circle cx="122" cy="61" r="5" class="solution-card__accent solution-card__accent--green" />
+      <rect x="82" y="104" width="230" height="14" rx="7" class="solution-card__line solution-card__line--heading" />
+      <rect x="82" y="135" width="266" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="82" y="157" width="204" height="9" rx="4.5" class="solution-card__line solution-card__line--muted" />
+      <rect x="82" y="188" width="104" height="32" rx="16" class="solution-card__button-shape" />
+      <rect x="198" y="188" width="88" height="32" rx="16" class="solution-card__button-secondary" />
+      <rect x="390" y="104" width="248" height="118" rx="18" class="solution-card__web-hero" />
+      <circle cx="566" cy="132" r="52" class="solution-card__web-orbit" />
+      <rect x="416" y="128" width="86" height="72" rx="15" class="solution-card__web-card" />
+      <rect x="434" y="144" width="48" height="9" rx="4.5" class="solution-card__line solution-card__line--bright" />
+      <rect x="434" y="165" width="34" height="22" rx="7" class="solution-card__accent solution-card__accent--orange" />
+      <rect x="516" y="166" width="92" height="9" rx="4.5" class="solution-card__line solution-card__line--bright" />
+      <rect x="82" y="244" width="146" height="22" rx="11" class="solution-card__web-strip" />
+      <rect x="242" y="244" width="116" height="22" rx="11" class="solution-card__web-strip" />
+      <rect x="372" y="244" width="146" height="22" rx="11" class="solution-card__web-strip" />
+      <rect x="532" y="244" width="106" height="22" rx="11" class="solution-card__web-strip" />
+      <rect x="706" y="72" width="142" height="218" rx="26" class="solution-card__phone" />
+      <rect x="721" y="91" width="112" height="180" rx="17" class="solution-card__phone-screen" />
+      <rect x="738" y="112" width="60" height="8" rx="4" class="solution-card__line solution-card__line--bright" />
+      <rect x="738" y="135" width="78" height="52" rx="12" class="solution-card__web-mobile-hero" />
+      <rect x="738" y="204" width="78" height="7" rx="3.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="738" y="223" width="60" height="7" rx="3.5" class="solution-card__line solution-card__line--slate" />
+      <rect x="738" y="246" width="46" height="12" rx="6" class="solution-card__accent solution-card__accent--orange" />
+      <rect x="757" y="80" width="40" height="5" rx="2.5" class="solution-card__line solution-card__line--slate" />
     </svg>
   )
 }

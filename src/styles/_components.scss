@@ -521,19 +521,19 @@
 
 .solution-card__media {
   position: relative;
-  aspect-ratio: 3.1 / 1;
-  min-height: 7.25rem;
+  aspect-ratio: 2.8 / 1;
+  min-height: 8rem;
   overflow: hidden;
   border-radius: $radius-sm;
-  background: linear-gradient(135deg, rgba($color-blue, 0.9), rgba($color-violet, 0.9));
+  background: linear-gradient(135deg, #185dcc, #4533ce 68%, #34209c);
 }
 
 .solution-card__media--light {
-  background: linear-gradient(135deg, rgba($color-text, 0.9), rgba($color-faint, 0.55));
+  background: linear-gradient(135deg, #edf3fc, #b3bfd3 58%, #758199);
 }
 
 .solution-card__media--warm {
-  background: linear-gradient(135deg, rgba($color-orange, 0.95), rgba($color-midnight-800, 0.95));
+  background: linear-gradient(135deg, #ef582d, #b34138 48%, #352039);
 }
 
 .solution-card__visual {
@@ -541,6 +541,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution-card:hover .solution-card__visual {
+  transform: scale(1.012);
 }
 
 .solution-card__glow {
@@ -559,7 +564,7 @@
 .solution-card__node,
 .solution-card__browser,
 .solution-card__phone {
-  filter: drop-shadow(0 1rem 1.1rem rgba($color-midnight-950, 0.26));
+  filter: drop-shadow(0 0.85rem 1rem rgba($color-midnight-950, 0.24));
 }
 
 .solution-card__screen--dark {
@@ -572,6 +577,17 @@
   fill: rgba($color-text, 0.96);
 }
 
+.solution-card__node {
+  stroke: rgba(#27456f, 0.14);
+  stroke-width: 2;
+}
+
+.solution-card__node--active {
+  fill: #f8fbff;
+  stroke: rgba($color-blue, 0.5);
+  stroke-width: 3;
+}
+
 .solution-card__screen--charcoal,
 .solution-card__phone {
   fill: #111a2d;
@@ -582,7 +598,7 @@
 }
 
 .solution-card__phone-screen {
-  fill: #263550;
+  fill: #18233a;
 }
 
 .solution-card__tile--light {
@@ -653,7 +669,13 @@
 .solution-card__chart,
 .solution-card__connector,
 .solution-card__connector-arrow,
-.solution-card__ghost-lines {
+.solution-card__ghost-lines,
+.solution-card__grid-lines,
+.solution-card__ring,
+.solution-card__ring-progress,
+.solution-card__automation-glyph,
+.solution-card__logic-glyph,
+.solution-card__success-glyph {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -661,7 +683,7 @@
 
 .solution-card__chart {
   stroke: #55d9ff;
-  stroke-width: 7;
+  stroke-width: 6;
 }
 
 .solution-card__connector {
@@ -675,12 +697,70 @@
 }
 
 .solution-card__ghost-lines {
-  stroke: rgba($color-text, 0.28);
-  stroke-width: 3;
+  stroke: rgba(#27456f, 0.16);
+  stroke-width: 2;
+}
+
+.solution-card__grid-lines {
+  stroke: rgba($color-text, 0.11);
+  stroke-width: 2;
+}
+
+.solution-card__ring {
+  stroke: #d7e2f9;
+  stroke-width: 12;
+}
+
+.solution-card__ring-progress {
+  stroke: $color-blue;
+  stroke-width: 12;
+}
+
+.solution-card__automation-icon {
+  fill: rgba($color-blue, 0.12);
+}
+
+.solution-card__automation-glyph {
+  stroke: $color-blue;
+  stroke-width: 4;
+}
+
+.solution-card__logic-icon {
+  fill: rgba($color-violet, 0.14);
+}
+
+.solution-card__logic-icon-core {
+  fill: $color-violet;
+}
+
+.solution-card__logic-glyph {
+  stroke: $color-violet;
+  stroke-width: 5;
+}
+
+.solution-card__success-icon {
+  fill: rgba(#1aa66d, 0.15);
+}
+
+.solution-card__success-glyph {
+  stroke: #159963;
+  stroke-width: 4;
+}
+
+.solution-card__automation-label {
+  fill: #dce7f7;
+}
+
+.solution-card__automation-label--active {
+  fill: rgba($color-violet, 0.22);
 }
 
 .solution-card__pill {
   fill: #213b78;
+}
+
+.solution-card__pill--success {
+  fill: #203a53;
 }
 
 .solution-card__warm-wave {
@@ -689,6 +769,40 @@
 
 .solution-card__button-shape {
   fill: $color-blue;
+}
+
+.solution-card__button-secondary {
+  fill: #e2e9f4;
+}
+
+.solution-card__web-hero {
+  fill: #17233e;
+}
+
+.solution-card__web-orbit {
+  fill: rgba($color-orange, 0.26);
+}
+
+.solution-card__web-card {
+  fill: #253858;
+}
+
+.solution-card__web-strip {
+  fill: #e6ebf4;
+}
+
+.solution-card__web-mobile-hero {
+  fill: #c94850;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-card__visual {
+    transition: none;
+  }
+
+  .solution-card:hover .solution-card__visual {
+    transform: none;
+  }
 }
 
 .solution-card__content {

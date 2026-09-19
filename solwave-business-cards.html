@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Solwave — tarjetas de presentación</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #fff; }
+    .card { position: relative; width: 1050px; height: 600px; overflow: hidden; }
+    .black { background: #08090b; color: #fff; }
+    .white { background: #fff; color: #0b1020; }
+    .line { position:absolute; height:2px; width:150px; background:linear-gradient(90deg,#ffb02e,#ff365f,#0044a8); border-radius:4px; }
+    .front { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+    .front:before { content:""; position:absolute; width:760px; height:760px; border:1px solid rgba(111,139,255,.18); border-radius:50%; top:310px; left:550px; }
+    .front:after { content:""; position:absolute; width:430px; height:430px; border:1px solid rgba(255,86,97,.18); border-radius:50%; top:-310px; left:-210px; }
+    .brand { position:relative; z-index:1; font-weight:800; font-size:92px; letter-spacing:13px; line-height:1; }
+    .brand span { display:inline-block; width:30px; height:30px; margin-right:18px; vertical-align:14px; border-radius:50%; background:linear-gradient(135deg,#ffb02e 0%,#ff365f 47%,#0044a8 100%); }
+    .tagline { position:relative; z-index:1; margin-top:24px; font-size:24px; letter-spacing:4px; text-transform:uppercase; opacity:.72; }
+    .front .line { bottom:92px; }
+    .back { padding:70px 74px; }
+    .back .top { display:flex; justify-content:space-between; align-items:flex-start; }
+    .mini-brand { font-weight:800; font-size:28px; letter-spacing:4px; }
+    .mini-brand span { display:inline-block; width:12px; height:12px; margin-right:8px; border-radius:50%; background:linear-gradient(135deg,#ffb02e,#ff365f,#0044a8); }
+    .person { margin-top:80px; }
+    .name { font-size:45px; font-weight:700; letter-spacing:.3px; }
+    .role { margin-top:10px; font-size:21px; letter-spacing:1px; opacity:.68; }
+    .contacts { position:absolute; left:74px; bottom:72px; display:grid; grid-template-columns:250px 310px; gap:16px 44px; font-size:18px; line-height:1.2; }
+    .contacts b { font-weight:700; }
+    .qr { position:absolute; right:74px; bottom:67px; width:155px; height:155px; padding:10px; background:#fff; border-radius:6px; }
+    .qr img { display:block; width:100%; height:100%; }
+    .qr-label { position:absolute; right:64px; bottom:39px; font-size:12px; letter-spacing:1.5px; text-align:center; width:175px; opacity:.7; }
+    .white .qr { background:#0b1020; }
+    .white .qr img { background:#fff; }
+    .white .role, .white .qr-label { opacity:.62; }
+  </style>
+</head>
+<body>
+  <section class="card black front" data-document-role="page" data-label="Negra — frente">
+    <div class="brand"><span></span>SOLWAVE</div>
+    <div class="tagline">Build. Flow. Scale.</div>
+    <div class="line"></div>
+  </section>
+  <section class="card black back" data-document-role="page" data-label="Negra — reverso">
+    <div class="top"><div class="mini-brand"><span></span>SOLWAVE</div></div>
+    <div class="line" style="top:126px;left:74px"></div>
+    <div class="person"><div class="name">José Luis Castro</div><div class="role">Director / Ingeniero de Software</div></div>
+    <div class="contacts"><div><b>Web</b><br>solwave.dev</div><div><b>Instagram</b><br>@solwaveco</div><div><b>Email</b><br>hello@solwave.com</div><div><b>WhatsApp</b><br>+52 646 223 9495</div></div>
+    <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fsolwave.dev" alt="QR a solwave.dev"></div><div class="qr-label">ESCANEA PARA VISITAR</div>
+  </section>
+  <section class="card white front" data-document-role="page" data-label="Blanca — frente">
+    <div class="brand"><span></span>SOLWAVE</div>
+    <div class="tagline">Build. Flow. Scale.</div>
+    <div class="line"></div>
+  </section>
+  <section class="card white back" data-document-role="page" data-label="Blanca — reverso">
+    <div class="top"><div class="mini-brand"><span></span>SOLWAVE</div></div>
+    <div class="line" style="top:126px;left:74px"></div>
+    <div class="person"><div class="name">José Luis Castro</div><div class="role">Director / Ingeniero de Software</div></div>
+    <div class="contacts"><div><b>Web</b><br>solwave.dev</div><div><b>Instagram</b><br>@solwaveco</div><div><b>Email</b><br>hello@solwave.com</div><div><b>WhatsApp</b><br>+52 646 223 9495</div></div>
+    <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fsolwave.dev" alt="QR a solwave.dev"></div><div class="qr-label">ESCANEA PARA VISITAR</div>
+  </section>
+</body>
+</html>
