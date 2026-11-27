@@ -1,0 +1,118 @@
+---
+import Footer from '@components/Footer.astro';
+import Logo from '@components/Logo.astro';
+import { privacyContent, privacyUpdatedOn } from '@data/privacy';
+import {
+  getAlternateLocale,
+  getContent,
+  localizedHomePaths,
+  localizedPrivacyPaths,
+  type Locale,
+} from '@data/site';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const site = getContent(locale);
+const policy = privacyContent[locale];
+const alternateLocale = getAlternateLocale(locale);
+const heading = site.footer.privacyLabel;
+const updatedDate = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(privacyUpdatedOn));
+---
+
+<BaseLayout
+  title={`${heading} | Solwave`}
+  description={policy.description}
+  lang={locale}
+  localizedPaths={localizedPrivacyPaths}
+  analytics={false}
+>
+  <div class="site-shell">
+    <header class="section-shell policy-header">
+      <Logo size="sm" href={localizedHomePaths[locale]} ariaLabel={site.header.logoAriaLabel} />
+      <a class="policy-header__language" href={localizedPrivacyPaths[alternateLocale]} lang={alternateLocale} hreflang={alternateLocale}>
+        {policy.languageLinkLabel}
+      </a>
+    </header>
+
+    <main class="section-shell">
+      <article class="policy">
+        <h1>{heading}</h1>
+        <p>{policy.updatedLabel} <time datetime={privacyUpdatedOn}>{updatedDate}</time></p>
+        <p class="policy__intro">{policy.intro}</p>
+        {policy.sections.map(({ heading, paragraphs, link }) => (
+          <section>
+            <h2>{heading}</h2>
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {link && <p><a href={link.href}>{link.label}</a></p>}
+          </section>
+        ))}
+      </article>
+    </main>
+
+    <Footer content={site} privacyPage />
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+
+  .policy-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4 $space-8;
+    padding-block: $space-6;
+    border-bottom: 1px solid $color-border;
+  }
+
+  .policy-header__language,
+  .policy a {
+    color: $color-cyan;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .policy {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-block: clamp($space-10, 7vw, $space-20);
+    color: $color-muted;
+    line-height: 1.7;
+
+    h1, h2 {
+      margin: 0;
+      color: $color-text;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 6vw, 4.25rem);
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+    }
+
+    p {
+      margin: $space-3 0 0;
+    }
+
+    section {
+      margin-top: $space-8;
+      padding-top: $space-8;
+      border-top: 1px solid $color-border;
+    }
+
+    .policy__intro {
+      margin-top: $space-6;
+      font-size: 1.08rem;
+    }
+  }
+</style>

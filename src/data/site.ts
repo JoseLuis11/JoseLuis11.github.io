@@ -116,6 +116,7 @@ export type SiteContent = {
     navHeading: string;
     servicesHeading: string;
     resourcesHeading: string;
+    privacyLabel: string;
     languageHeading: string;
     switchLabel: string;
     copyright: string;
@@ -309,6 +310,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       navHeading: 'Navegación',
       servicesHeading: 'Servicios',
       resourcesHeading: 'Recursos',
+      privacyLabel: 'Aviso de privacidad',
       languageHeading: 'Idioma',
       switchLabel: 'English',
       copyright: 'Todos los derechos reservados.',
@@ -500,6 +502,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       navHeading: 'Navigation',
       servicesHeading: 'Services',
       resourcesHeading: 'Resources',
+      privacyLabel: 'Privacy Policy',
       languageHeading: 'Language',
       switchLabel: 'Español',
       copyright: 'All rights reserved.',
@@ -520,6 +523,11 @@ export const siteContent: Record<Locale, SiteContent> = {
 export const localizedHomePaths: Record<Locale, string> = {
   es: '/es/',
   en: '/en/',
+};
+
+export const localizedPrivacyPaths: Record<Locale, string> = {
+  es: '/es/aviso-de-privacidad/',
+  en: '/en/privacy-policy/',
 };
 
 export const getContent = (locale: Locale) => siteContent[locale];

@@ -9,11 +9,13 @@ type Props = {
   description: string;
   lang: Locale;
   noindex?: boolean;
+  localizedPaths?: Record<Locale, string>;
+  analytics?: boolean;
 };
 
 const productionUrl = 'https://www.solwave.dev';
 const canonicalUrl = new URL(Astro.url.pathname, productionUrl).toString();
-const { title, description, lang, noindex = false } = Astro.props;
+const { title, description, lang, noindex = false, localizedPaths = localizedHomePaths, analytics = true } = Astro.props;
 const socialImageUrl = new URL(`/og-image-${lang}.png`, productionUrl).toString();
 ---
 
@@ -25,9 +27,9 @@ const socialImageUrl = new URL(`/og-image-${lang}.png`, productionUrl).toString(
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es" href={new URL(localizedHomePaths.es, productionUrl).toString()} />
-    <link rel="alternate" hreflang="en" href={new URL(localizedHomePaths.en, productionUrl).toString()} />
-    <link rel="alternate" hreflang="x-default" href={new URL(localizedHomePaths.es, productionUrl).toString()} />
+    <link rel="alternate" hreflang="es" href={new URL(localizedPaths.es, productionUrl).toString()} />
+    <link rel="alternate" hreflang="en" href={new URL(localizedPaths.en, productionUrl).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localizedPaths.es, productionUrl).toString()} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
@@ -46,7 +48,7 @@ const socialImageUrl = new URL(`/og-image-${lang}.png`, productionUrl).toString(
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <title>{title}</title>
-    <PostHog />
+    {analytics && <PostHog />}
   </head>
   <body>
     <slot />

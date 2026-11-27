@@ -1,33 +1,36 @@
 ---
 import Logo from './Logo.astro';
 import type { SiteContent } from '@data/site';
-import { getAlternateLocale, localizedHomePaths } from '@data/site';
+import { getAlternateLocale, localizedHomePaths, localizedPrivacyPaths } from '@data/site';
 
 type Props = {
   content: SiteContent;
+  privacyPage?: boolean;
 };
 
-const { content } = Astro.props;
+const { content, privacyPage = false } = Astro.props;
 const year = new Date().getFullYear();
 const alternateLocale = getAlternateLocale(content.locale);
-const alternateUrl = localizedHomePaths[alternateLocale];
+const homePath = privacyPage ? localizedHomePaths[content.locale] : '';
+const alternateUrl = (privacyPage ? localizedPrivacyPaths : localizedHomePaths)[alternateLocale];
+const privacyUrl = localizedPrivacyPaths[content.locale];
 const whatsappUrl = `https://wa.me/526462239495?text=${encodeURIComponent(content.contact.whatsappText)}`;
 ---
 
 <footer class="site-footer">
   <div class="site-footer__brand">
-    <Logo size="sm" ariaLabel={content.header.logoAriaLabel} />
+    <Logo size="sm" href={homePath || '#home'} ariaLabel={content.header.logoAriaLabel} />
     <p>{content.footer.description}</p>
   </div>
 
   <nav class="site-footer__nav" aria-label={content.footer.navAriaLabel}>
     <div>
       <h2>{content.footer.navHeading}</h2>
-      {content.navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      {content.navItems.map((item) => <a href={`${homePath}${item.href}`}>{item.label}</a>)}
     </div>
     <div>
       <h2>{content.footer.servicesHeading}</h2>
-      {content.services.items.map((service) => <a href="#services">{service.title}</a>)}
+      {content.services.items.map((service) => <a href={`${homePath}#services`}>{service.title}</a>)}
     </div>
     <div>
       <h2>{content.footer.resourcesHeading}</h2>
@@ -35,10 +38,11 @@ const whatsappUrl = `https://wa.me/526462239495?text=${encodeURIComponent(conten
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-footer-link="whatsapp">WhatsApp</a>
       <a href="https://www.linkedin.com/in/jose-luis-castro-132626123" target="_blank" rel="noopener noreferrer" data-footer-link="linkedin">LinkedIn</a>
       <a href="https://www.instagram.com/solwaveco/" target="_blank" rel="noopener noreferrer" data-footer-link="instagram">@solwaveco</a>
+      <a href={privacyUrl} aria-current={privacyPage ? 'page' : undefined}>{content.footer.privacyLabel}</a>
     </div>
     <div>
       <h2>{content.footer.languageHeading}</h2>
-      <a class="site-footer__language-link" href={alternateUrl} hreflang={alternateLocale} data-footer-link="language" data-target-locale={alternateLocale}>{content.footer.switchLabel}</a>
+      <a class="site-footer__language-link" href={alternateUrl} lang={alternateLocale} hreflang={alternateLocale} data-footer-link="language" data-target-locale={alternateLocale}>{content.footer.switchLabel}</a>
     </div>
   </nav>
 
